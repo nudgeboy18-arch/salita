@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salita</title>
+<meta name="theme-color" content="#14524a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salita">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f4,#101715);--card:light-dark(#fff,#18211f);--ink:light-dark(#14201d,#e8f0ed);--mute:light-dark(#5b6b66,#9db0aa);--line:light-dark(#dbe4e0,#2a3734);--top:#14524a;--act:light-dark(#14524a,#7fd6c2);--on:light-dark(#fff,#0c1a17)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e0a63a;outline-offset:2px}
+header{background:var(--top);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;position:sticky;top:0;z-index:2}
+.w{max-width:620px;margin:0 auto}
+.lg{display:grid;grid-template-columns:1fr 52px 1fr;gap:8px;align-items:end}
+.lg label{font-size:13px;color:#cfe5df}
+.lg select{display:block;width:100%;min-height:50px;margin-top:3px;border:0;border-radius:12px;background:#fff;color:#14201d;font-weight:700;font-size:16px;padding:0 6px 0 10px}
+#sw{min-height:50px;border:1px solid #4b8278;border-radius:12px;background:none;color:#fff;font-size:22px}
+main{padding:14px 16px calc(40px + env(safe-area-inset-bottom))}
+#q{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
+#cats{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+#cats button{min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:15px;font-weight:600}
+#cats button[aria-pressed=true]{background:var(--act);color:var(--on);border-color:var(--act)}
+#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 2px;font-weight:600}
+#list small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.own{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.own p{margin:3px 0 10px;color:var(--mute);font-size:15px}
+.own form{display:flex;gap:8px}.own input{flex:1;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px}
+.go{min-height:50px;border:0;border-radius:12px;background:var(--act);color:var(--on);font-weight:700;padding:0 18px;flex:none}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+.show{min-height:100%;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 0}
+#big{font-size:clamp(34px,10.5vw,56px);line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+#say{font-size:20px;color:var(--act);font-weight:600}#src{font-size:18px;color:var(--mute)}
+.bt{display:grid;grid-template-columns:2fr 1fr;gap:9px}.bt .go{min-height:62px;font-size:19px}
+.sec{min-height:62px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+#cl{grid-column:1/-1;min-height:54px}
+.none{color:var(--mute);padding:22px 0}
+</style>
+</head>
+<body>
+<header><div class="w lg">
+  <label><span id="l1"></span><select id="a"></select></label>
+  <button id="sw" aria-label="Swap languages">⇄</button>
+  <label><span id="l2"></span><select id="b"></select></label>
+</div></header>
+<main class="w">
+  <input id="q" type="search" autocomplete="off">
+  <div id="cats"></div>
+  <div id="list"></div>
+  <div class="own"><b id="o1"></b><p id="o2"></p><form id="of"><input id="ot" autocomplete="off"><button class="go" id="ob"></button></form></div>
+</main>
+<dialog id="d"><div class="show">
+  <div class="mid"><div id="big"></div><div id="say"></div><div id="src"></div></div>
+  <div class="bt"><button class="go" id="play"></button><button class="sec" id="slow"></button><button class="sec" id="cl"></button></div>
+</div></dialog>
+<script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L={tl:'Tagalog',bn:'বাংলা Bangla',it:'Italiano',de:'Deutsch',en:'English'};
+const CAT={it:{kumusta:'Saluti',intindi:'Capirsi',kusina:'Cucina',ingat:'Sicurezza',linis:'Pulizie',shift:'Turni e pause',usap:'Parlarsi bene',customer:'Clienti'},de:{kumusta:'Grüße',intindi:'Verstehen',kusina:'Küche',ingat:'Sicherheit',linis:'Putzen',shift:'Schicht und Pause',usap:'Gut miteinander reden',customer:'Kunden'},en:{kumusta:'Greetings',intindi:'Understanding',kusina:'Kitchen',ingat:'Safety',linis:'Cleaning',shift:'Shifts and breaks',usap:'Talking it out',customer:'Customers'}};
+const T={tl:{a:'Ako',b:'Kausap',q:'Hanapin ang sasabihin',none:'Walang nakita. Subukan sa ibaba.',o1:'Wala sa listahan?',o2:'I-type dito. Bubukas ang Google Translate.',ob:'Isalin',play:'🔊 Pakinggan',slow:'Mabagal',cl:'Bumalik'},
+bn:{a:'আমি',b:'অন্যজন',q:'কথা খুঁজুন',none:'কিছু পাওয়া যায়নি। নিচে লিখুন।',o1:'তালিকায় নেই?',o2:'এখানে লিখুন। Google Translate খুলবে।',ob:'অনুবাদ',play:'🔊 শুনুন',slow:'ধীরে',cl:'ফিরে যান'},
+it:{a:'Io',b:'L\'altra persona',q:'Cerca una frase',none:'Nessun risultato. Prova qui sotto.',o1:'Non è nella lista?',o2:'Scrivi qui. Si apre Google Traduttore.',ob:'Traduci',play:'🔊 Ascolta',slow:'Lento',cl:'Indietro'},
+de:{a:'Ich',b:'Die andere Person',q:'Satz suchen',none:'Nichts gefunden. Versuche es unten.',o1:'Nicht in der Liste?',o2:'Hier schreiben. Google Übersetzer öffnet sich.',ob:'Übersetzen',play:'🔊 Anhören',slow:'Langsam',cl:'Zurück'},
+en:{a:'Me',b:'Other person',q:'Search a phrase',none:'Nothing found. Try below.',o1:'Not on the list?',o2:'Type it here. Google Translate will open.',ob:'Translate',play:'🔊 Listen',slow:'Slow',cl:'Back'}};
+let s={a:'tl',b:'bn',c:'kumusta'};try{const o=JSON.parse(localStorage.getItem('salita'));if(o&&L[o.a]&&L[o.b]&&o.a!==o.b&&DATA.some(c=>c.id===o.c))s=o;}catch(e){}
+const keep=()=>{try{localStorage.setItem('salita',JSON.stringify(s));}catch(e){}};
+const cn=c=>c[s.a]||CAT[s.a][c.id];
+function draw(){const t=T[s.a],q=$('q').value.trim().toLowerCase();document.documentElement.lang=s.a;
+  for(const k of ['a','b'])$(k).innerHTML=Object.keys(L).map(x=>`<option value="${x}"${x===s[k]?' selected':''}>${L[x]}</option>`).join('');
+  $('l1').textContent=t.a;$('l2').textContent=t.b;$('q').placeholder=t.q;$('q').setAttribute('aria-label',t.q);$('o1').textContent=t.o1;$('o2').textContent=t.o2;$('ob').textContent=t.ob;$('ot').setAttribute('aria-label',t.o1);$('play').textContent=t.play;$('slow').textContent=t.slow;$('cl').textContent=t.cl;
+  $('cats').innerHTML=DATA.map(c=>`<button data-c="${c.id}" aria-pressed="${!q&&c.id===s.c}">${c.e} ${esc(cn(c))}</button>`).join('');
+  const l=DATA.filter(c=>q||c.id===s.c).flatMap(c=>c.p).filter(p=>!q||p[s.a].toLowerCase().includes(q)||p[s.b].toLowerCase().includes(q));
+  $('list').innerHTML=l.map(p=>`<button data-p="${p.a}">${esc(p[s.a])}<small lang="${s.b}">${esc(p[s.b])}</small></button>`).join('')||`<div class="none">${t.none}</div>`;keep();}
+const au=new Audio();let cur=null;
+function play(rate){au.pause();au.src=`audio/${cur.a}_${s.b}.mp3`;au.defaultPlaybackRate=rate;au.playbackRate=rate;au.play().catch(()=>{});}
+function show(id){cur=DATA.flatMap(c=>c.p).find(p=>p.a===id);$('big').textContent=cur[s.b];$('big').lang=s.b;$('say').textContent=s.b==='bn'?cur.r:'';$('src').textContent=cur[s.a];$('d').showModal();play(1);}
+const pick=(k,v)=>{const o=k==='a'?'b':'a';if(s[o]===v)s[o]=s[k];s[k]=v;$('q').value='';draw();};
+$('a').onchange=e=>pick('a',e.target.value);$('b').onchange=e=>pick('b',e.target.value);$('sw').onclick=()=>pick('a',s.b);
+$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){s.c=b.dataset.c;$('q').value='';draw();}};$('q').oninput=draw;
+$('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b)show(b.dataset.p);};
+$('play').onclick=()=>play(1);$('slow').onclick=()=>play(.7);$('cl').onclick=()=>{au.pause();$('d').close();};$('d').addEventListener('close',()=>au.pause());
+$('of').onsubmit=e=>{e.preventDefault();const t=$('ot').value.trim();if(t)window.open(`https://translate.google.com/?sl=${s.a}&tl=${s.b}&op=translate&text=${encodeURIComponent(t)}`,'_blank','noopener');};
+draw();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage(DATA.flatMap(c=>c.p).flatMap(p=>Object.keys(L).map(k=>`audio/${p.a}_${k}.mp3`)))).catch(()=>{});
+</script>
+</body>
+</html>
