@@ -2,7 +2,7 @@
 const C='salita-1';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','data.js'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('salita-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('message',e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const u of e.data){if(!(await c.match(u))){try{await c.add(u);}catch(x){return;}}}})()));
+self.addEventListener('message',e=>e.waitUntil((async()=>{const c=await caches.open(C);const have=new Set((await c.keys()).map(r=>r.url)),q=e.data.filter(u=>!have.has(new URL(u,location.href).href));await Promise.all([...Array(8)].map(async()=>{while(q.length){const u=q.shift();try{await c.add(u);}catch(x){}}}));})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
   if(u.pathname.endsWith('.mp3'))e.respondWith((async()=>{const c=await caches.open(C);let m=await c.match(u.href);if(!m){m=await fetch(u.href);if(m.ok)await c.put(u.href,m.clone());}
     const g=/bytes=(\d+)-(\d*)/.exec(r.headers.get('range')||'');if(!g||!m.ok)return m; // iPhones ask for a piece of the file

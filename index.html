@@ -42,6 +42,7 @@ dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;
 .bt{display:grid;grid-template-columns:2fr 1fr;gap:9px}.bt .go{min-height:62px;font-size:19px}
 .sec{min-height:62px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
 #cl{grid-column:1/-1;min-height:54px}
+#off{color:var(--mute);font-size:15px;text-align:center;margin:18px 0 0}
 .none{color:var(--mute);padding:22px 0}
 </style>
 </head>
@@ -57,6 +58,7 @@ dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;
   <div id="cats"></div>
   <div id="list"></div>
   <div class="own"><b id="o1"></b><p id="o2"></p><form id="of"><input id="ot" autocomplete="off"><button class="go" id="ob"></button></form></div>
+  <p id="off" role="status"></p>
 </main>
 <dialog id="d"><div class="show">
   <div class="mid"><div id="big"></div><div id="say"></div><div id="src"></div></div>
@@ -67,11 +69,11 @@ dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const L={tl:'Tagalog',bn:'বাংলা Bangla',it:'Italiano',de:'Deutsch',en:'English'};
 const CAT={it:{kumusta:'Saluti',intindi:'Capirsi',kusina:'Cucina',ingat:'Sicurezza',linis:'Pulizie',shift:'Turni e pause',usap:'Parlarsi bene',customer:'Accoglienza e ordine',inumin:'Caffè e bevande',bayad:'Pagamento',problema:'Se c\'è un problema',sabi:'Cosa dice il cliente'},de:{kumusta:'Grüße',intindi:'Verstehen',kusina:'Küche',ingat:'Sicherheit',linis:'Putzen',shift:'Schicht und Pause',usap:'Gut miteinander reden',customer:'Empfang und Bestellung',inumin:'Kaffee und Getränke',bayad:'Bezahlen',problema:'Bei Problemen',sabi:'Was der Kunde sagt'},en:{kumusta:'Greetings',intindi:'Understanding',kusina:'Kitchen',ingat:'Safety',linis:'Cleaning',shift:'Shifts and breaks',usap:'Talking it out',customer:'Welcome and order',inumin:'Coffee and drinks',bayad:'Payment',problema:'If there is a problem',sabi:'What customers say'}};
-const T={tl:{g1:'Customer',g0:'Kasama sa trabaho',a:'Ako',b:'Kausap',q:'Hanapin ang sasabihin',none:'Walang nakita. Subukan sa ibaba.',o1:'Wala sa listahan?',o2:'I-type dito. Bubukas ang Google Translate.',ob:'Isalin',play:'🔊 Pakinggan',slow:'Mabagal',cl:'Bumalik'},
-bn:{g1:'কাস্টমার',g0:'সহকর্মী',a:'আমি',b:'অন্যজন',q:'কথা খুঁজুন',none:'কিছু পাওয়া যায়নি। নিচে লিখুন।',o1:'তালিকায় নেই?',o2:'এখানে লিখুন। Google Translate খুলবে।',ob:'অনুবাদ',play:'🔊 শুনুন',slow:'ধীরে',cl:'ফিরে যান'},
-it:{g1:'Clienti',g0:'Colleghi',a:'Io',b:'L\'altra persona',q:'Cerca una frase',none:'Nessun risultato. Prova qui sotto.',o1:'Non è nella lista?',o2:'Scrivi qui. Si apre Google Traduttore.',ob:'Traduci',play:'🔊 Ascolta',slow:'Lento',cl:'Indietro'},
-de:{g1:'Kunden',g0:'Kollegen',a:'Ich',b:'Die andere Person',q:'Satz suchen',none:'Nichts gefunden. Versuche es unten.',o1:'Nicht in der Liste?',o2:'Hier schreiben. Google Übersetzer öffnet sich.',ob:'Übersetzen',play:'🔊 Anhören',slow:'Langsam',cl:'Zurück'},
-en:{g1:'Customers',g0:'Coworkers',a:'Me',b:'Other person',q:'Search a phrase',none:'Nothing found. Try below.',o1:'Not on the list?',o2:'Type it here. Google Translate will open.',ob:'Translate',play:'🔊 Listen',slow:'Slow',cl:'Back'}};
+const T={tl:{o3:'Sine-save ang mga boses',o4:'Puwede nang gamitin kahit walang internet',g1:'Customer',g0:'Kasama sa trabaho',a:'Ako',b:'Kausap',q:'Hanapin ang sasabihin',none:'Walang nakita. Subukan sa ibaba.',o1:'Wala sa listahan?',o2:'I-type dito. Bubukas ang Google Translate.',ob:'Isalin',play:'🔊 Pakinggan',slow:'Mabagal',cl:'Bumalik'},
+bn:{o3:'ভয়েস সেভ হচ্ছে',o4:'ইন্টারনেট ছাড়াও চলবে',g1:'কাস্টমার',g0:'সহকর্মী',a:'আমি',b:'অন্যজন',q:'কথা খুঁজুন',none:'কিছু পাওয়া যায়নি। নিচে লিখুন।',o1:'তালিকায় নেই?',o2:'এখানে লিখুন। Google Translate খুলবে।',ob:'অনুবাদ',play:'🔊 শুনুন',slow:'ধীরে',cl:'ফিরে যান'},
+it:{o3:'Salvataggio delle voci',o4:'Funziona anche senza internet',g1:'Clienti',g0:'Colleghi',a:'Io',b:'L\'altra persona',q:'Cerca una frase',none:'Nessun risultato. Prova qui sotto.',o1:'Non è nella lista?',o2:'Scrivi qui. Si apre Google Traduttore.',ob:'Traduci',play:'🔊 Ascolta',slow:'Lento',cl:'Indietro'},
+de:{o3:'Stimmen werden gespeichert',o4:'Funktioniert auch ohne Internet',g1:'Kunden',g0:'Kollegen',a:'Ich',b:'Die andere Person',q:'Satz suchen',none:'Nichts gefunden. Versuche es unten.',o1:'Nicht in der Liste?',o2:'Hier schreiben. Google Übersetzer öffnet sich.',ob:'Übersetzen',play:'🔊 Anhören',slow:'Langsam',cl:'Zurück'},
+en:{o3:'Saving the voices',o4:'Works without internet',g1:'Customers',g0:'Coworkers',a:'Me',b:'Other person',q:'Search a phrase',none:'Nothing found. Try below.',o1:'Not on the list?',o2:'Type it here. Google Translate will open.',ob:'Translate',play:'🔊 Listen',slow:'Slow',cl:'Back'}};
 const CU=['customer','inumin','bayad','problema','sabi'],isC=id=>CU.includes(id);
 let s={a:'tl',b:'bn',c:'kumusta'};try{const o=JSON.parse(localStorage.getItem('salita'));if(o&&L[o.a]&&L[o.b]&&o.a!==o.b&&DATA.some(c=>c.id===o.c))s=o;}catch(e){}
 const keep=()=>{try{localStorage.setItem('salita',JSON.stringify(s));}catch(e){}};
@@ -82,7 +84,10 @@ function draw(){const t=T[s.a],q=$('q').value.trim().toLowerCase();document.docu
   const g=isC(s.c);for(const b of $('grp').children){b.textContent=t['g'+b.dataset.g];b.setAttribute('aria-pressed',!q&&g===(b.dataset.g==='1'));}
   $('cats').innerHTML=DATA.filter(c=>isC(c.id)===g).map(c=>`<button data-c="${c.id}" aria-pressed="${!q&&c.id===s.c}">${c.e} ${esc(cn(c))}</button>`).join('');
   const l=DATA.filter(c=>q||c.id===s.c).flatMap(c=>c.p).filter(p=>!q||p[s.a].toLowerCase().includes(q)||p[s.b].toLowerCase().includes(q));
-  $('list').innerHTML=l.map(p=>`<button data-p="${p.a}">${esc(p[s.a])}<small lang="${s.b}">${esc(p[s.b])}</small></button>`).join('')||`<div class="none">${t.none}</div>`;keep();}
+  $('list').innerHTML=l.map(p=>`<button data-p="${p.a}">${esc(p[s.a])}<small lang="${s.b}">${esc(p[s.b])}</small></button>`).join('')||`<div class="none">${t.none}</div>`;keep();off();}
+let saved=-1;const ALL=DATA.flatMap(c=>c.p).flatMap(p=>Object.keys(L).map(k=>`audio/${p.a}_${k}.mp3`));
+function off(){$('off').textContent=saved<0?'':saved>=ALL.length?'✓ '+T[s.a].o4:`${T[s.a].o3}: ${saved}/${ALL.length}`;}
+async function count(){try{saved=(await (await caches.open('salita-1')).keys()).filter(r=>r.url.endsWith('.mp3')).length;off();if(saved<ALL.length)setTimeout(count,2000);}catch(e){}}
 const au=new Audio();let cur=null;
 function play(rate){au.pause();au.src=`audio/${cur.a}_${s.b}.mp3`;au.defaultPlaybackRate=rate;au.playbackRate=rate;au.play().catch(()=>{});}
 function show(id){cur=DATA.flatMap(c=>c.p).find(p=>p.a===id);$('big').textContent=cur[s.b];$('big').lang=s.b;$('say').textContent=s.b==='bn'?cur.r:'';$('src').textContent=cur[s.a];$('d').showModal();play(1);}
@@ -94,7 +99,7 @@ $('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b)show(b.dataset.p
 $('play').onclick=()=>play(1);$('slow').onclick=()=>play(.7);$('cl').onclick=()=>{au.pause();$('d').close();};$('d').addEventListener('close',()=>au.pause());
 $('of').onsubmit=e=>{e.preventDefault();const t=$('ot').value.trim();if(t)window.open(`https://translate.google.com/?sl=${s.a}&tl=${s.b}&op=translate&text=${encodeURIComponent(t)}`,'_blank','noopener');};
 draw();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage(DATA.flatMap(c=>c.p).flatMap(p=>Object.keys(L).map(k=>`audio/${p.a}_${k}.mp3`)))).catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{if(r.active){r.active.postMessage(ALL);count();}}).catch(()=>{});
 </script>
 </body>
 </html>
